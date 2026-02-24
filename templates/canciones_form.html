@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card bg-dark border-secondary">
+    <div class="card-body">
+
+        {% if modo == 'editar' %}
+            <h3 class="mb-4 text-warning">Editar Canción</h3>
+        {% else %}
+            <h3 class="mb-4 text-success">Agregar Canción</h3>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Título</label>
+                {{ form.titulo }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Artista</label>
+                {{ form.artista }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Popularidad (1-10)</label>
+                {{ form.popularidad }}
+            </div>
+
+            <button type="submit" class="btn {% if modo == 'editar' %}btn-warning{% else %}btn-success{% endif %}">
+                {% if modo == 'editar' %}Actualizar{% else %}Guardar{% endif %}
+            </button>
+
+            <a href="{% url 'index' %}" class="btn btn-secondary">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
